@@ -1,0 +1,46 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+*.dll
+*.pdb
+*.exe
+*.nupkg
+artifacts/
+
+# Testes
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+
+# IDE
+.idea/
+*.swp
+*~
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+*.pid
+*.seed
+
+# Ambiente
+.env
+.env.local
+appsettings.Local.json
+
+# Front-end Blazor (build)
+frontend/**/bin/
+frontend/**/obj/
+frontend/**/release/

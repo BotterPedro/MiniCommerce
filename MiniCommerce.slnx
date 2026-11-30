@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MiniCommerce.Api/MiniCommerce.Api.csproj" />
+    <Project Path="src/MiniCommerce.Application/MiniCommerce.Application.csproj" />
+    <Project Path="src/MiniCommerce.Domain/MiniCommerce.Domain.csproj" />
+    <Project Path="src/MiniCommerce.Infrastructure/MiniCommerce.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MiniCommerce.IntegrationTests/MiniCommerce.IntegrationTests.csproj" />
+    <Project Path="tests/MiniCommerce.UnitTests/MiniCommerce.UnitTests.csproj" />
+  </Folder>
+</Solution>
