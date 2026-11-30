@@ -17,5 +17,25 @@ services:
       retries: 5
     restart: unless-stopped
 
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: minicommerce-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=minicommerce;Username=postgres;Password=postgres"
+      Jwt__Secret: "CHAVE-SUPER-SECRETA-DO-MINICOMMERCE-NAO-USE-EM-PRODUCAO-1234567890"
+      Jwt__Issuer: "MiniCommerce"
+      Jwt__Audience: "MiniCommerceClient"
+      Jwt__ExpiracaoEmHoras: "8"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
 volumes:
   minicommerce-pgdata:

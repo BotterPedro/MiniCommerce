@@ -1,6 +1,49 @@
-@MiniCommerce.Api_HostAddress = http://localhost:5062
+@baseUrl = http://localhost:5062
+# Depois do login, copie o "token" da resposta para cá
+@token = cole-o-token-aqui
 
-GET {{MiniCommerce.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Login (usuário de exemplo criado pelo seed)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
 
-###
+{
+  "email": "pedro@minicommerce.com",
+  "senha": "cliente123"
+}
+
+### Vitrine: listar produtos (público), com busca e paginação
+GET {{baseUrl}}/api/produtos?busca=teclado&pagina=1&tamanhoPagina=10
+
+### Categorias (público)
+GET {{baseUrl}}/api/categorias
+
+### Adicionar item ao carrinho (troque o produtoId por um Id da vitrine)
+POST {{baseUrl}}/api/carrinho/itens
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "produtoId": "00000000-0000-0000-0000-000000000000",
+  "quantidade": 2
+}
+
+### Ver carrinho
+GET {{baseUrl}}/api/carrinho
+Authorization: Bearer {{token}}
+
+### Validar cupom antes de fechar o pedido
+GET {{baseUrl}}/api/cupons/BEMVINDO10/validar?subtotal=500
+Authorization: Bearer {{token}}
+
+### Fechar pedido (checkout) com cupom
+POST {{baseUrl}}/api/pedidos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "codigoCupom": "BEMVINDO10"
+}
+
+### Meus pedidos
+GET {{baseUrl}}/api/pedidos/meus
+Authorization: Bearer {{token}}
