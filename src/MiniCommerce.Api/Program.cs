@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using MiniCommerce.Application.Interfaces;
 using MiniCommerce.Application.Settings;
 using MiniCommerce.Infrastructure.Data;
@@ -35,7 +36,38 @@ var isTesting = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == 
 if (!isTesting)
 {
     builder.Services.AddEndpointsApiExplorer();
-    builder.Services.AddSwaggerGen();
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.SwaggerDoc("v1", new OpenApiInfo
+        {
+            Title = "MiniCommerce API",
+            Version = "v1",
+            Description = "API de e-commerce: vitrine, carrinho, cupons e pedidos. " +
+                          "Faça login em /api/auth/login, clique em Authorize e cole o token."
+        });
+
+        // Adiciona o botão "Authorize" no Swagger para enviar o token JWT nas requisições.
+        options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+        {
+            Name = "Authorization",
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            In = ParameterLocation.Header,
+            Description = "Cole apenas o token retornado pelo login (sem a palavra Bearer)."
+        });
+
+        options.AddSecurityRequirement(new OpenApiSecurityRequirement
+        {
+            {
+                new OpenApiSecurityScheme
+                {
+                    Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+                },
+                Array.Empty<string>()
+            }
+        });
+    });
 }
 
 builder.Services.AddDbContext<AppDbContext>(options =>

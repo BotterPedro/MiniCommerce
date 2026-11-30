@@ -4,7 +4,7 @@
 
 > **API pública:** [https://minicommerce-huqk.onrender.com/swagger](https://minicommerce-huqk.onrender.com/swagger)
 >
-> Para testar uma compra, faça login com `pedro@minicommerce.com` / `cliente123`, clique em **Authorize** e cole `Bearer <token>`.
+> Para testar uma compra, faça login com `pedro@minicommerce.com` / `cliente123`, clique em **Authorize** (cadeado no topo) e cole o `token` da resposta.
 > A primeira requisição pode demorar ~30 segundos (o plano gratuito do Render "dorme" após 15 minutos sem uso).
 
 API REST de e-commerce construída com **.NET 10**, **ASP.NET Core**, **Entity Framework Core** e **PostgreSQL**. Cobre o fluxo completo de uma loja: vitrine de produtos, carrinho, cupons de desconto e pedidos com controle de estoque, com dois perfis de acesso (cliente e administrador).
