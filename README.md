@@ -1,5 +1,12 @@
 # MiniCommerce
 
+[![CI](https://github.com/BotterPedro/MiniCommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/BotterPedro/MiniCommerce/actions/workflows/ci.yml)
+
+> **API pública:** [https://minicommerce-huqk.onrender.com/swagger](https://minicommerce-huqk.onrender.com/swagger)
+>
+> Para testar uma compra, faça login com `pedro@minicommerce.com` / `cliente123`, clique em **Authorize** e cole `Bearer <token>`.
+> A primeira requisição pode demorar ~30 segundos (o plano gratuito do Render "dorme" após 15 minutos sem uso).
+
 API REST de e-commerce construída com **.NET 10**, **ASP.NET Core**, **Entity Framework Core** e **PostgreSQL**. Cobre o fluxo completo de uma loja: vitrine de produtos, carrinho, cupons de desconto e pedidos com controle de estoque, com dois perfis de acesso (cliente e administrador).
 
 Projeto de portfólio com foco em **regras de negócio no domínio**, **arquitetura em camadas** e **testes automatizados**.
@@ -49,7 +56,7 @@ Erros de regra de negócio (estoque insuficiente, cupom esgotado, transição de
 | Autenticação | JWT · BCrypt · autorização por perfil (`Admin` / `Cliente`) |
 | Logs | Serilog (console e arquivo) |
 | Testes | xUnit v3 · EF Core InMemory · WebApplicationFactory |
-| Infra | Docker · Docker Compose · GitHub Actions (CI) |
+| Infra | Docker · Docker Compose · GitHub Actions (CI) · Render (API) · Neon (PostgreSQL) |
 | Pacotes | Central Package Management (`Directory.Packages.props`) |
 
 ---
@@ -97,7 +104,7 @@ Swagger em **http://localhost:5062/swagger**. As migrations e os dados de exempl
 
 | Perfil | E-mail | Senha |
 |---|---|---|
-| Admin | `admin@minicommerce.com` | `admin123` |
+| Admin | `admin@minicommerce.com` | `admin123` (só no ambiente local; na API pública a senha foi trocada) |
 | Cliente | `pedro@minicommerce.com` | `cliente123` |
 
 Cupons: `BEMVINDO10` (10% em pedidos a partir de R$ 100) e `BLACK50` (R$ 50 em pedidos a partir de R$ 300).
@@ -138,7 +145,6 @@ A documentação completa está no Swagger.
 ## Próximos passos
 
 - Controle de concorrência no estoque (token de versão) para compras simultâneas
-- Deploy público (Render + Neon), como na [TodoApi](https://github.com/BotterPedro/TodoApi)
 - Front-end em Blazor WebAssembly
 
 ---
