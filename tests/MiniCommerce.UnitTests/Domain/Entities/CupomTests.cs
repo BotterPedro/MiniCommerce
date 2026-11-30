@@ -39,6 +39,16 @@ public class CupomTests
     }
 
     [Fact]
+    public void CalcularDesconto_DeveArredondarParaCentavos()
+    {
+        var cupom = new Cupom("X", TipoDescontoCupom.Percentual, 10m);
+
+        Assert.Equal(119.80m, cupom.CalcularDesconto(1198.00m));
+        Assert.Equal("119.80", cupom.CalcularDesconto(1198.00m).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        Assert.Equal(1.23m, cupom.CalcularDesconto(12.345m));
+    }
+
+    [Fact]
     public void CalcularDesconto_ValorFixoMaiorQueSubtotal_NaoDevePassarDoSubtotal()
     {
         var cupom = new Cupom("X", TipoDescontoCupom.ValorFixo, 50m);

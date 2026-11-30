@@ -112,7 +112,7 @@ Cupons: `BEMVINDO10` (10% em pedidos a partir de R$ 100) e `BLACK50` (R$ 50 em p
 dotnet test
 ```
 
-**123 testes** (76 unitários e 47 de integração), executados a cada push pelo GitHub Actions.
+**124 testes** (77 unitários e 47 de integração), executados a cada push pelo GitHub Actions.
 
 ---
 

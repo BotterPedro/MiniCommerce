@@ -82,7 +82,7 @@ public class Cupom
             _ => 0
         };
 
-        return Math.Min(desconto, subtotal);
+        return Math.Round(Math.Min(desconto, subtotal), 2, MidpointRounding.AwayFromZero);
     }
 
     public void RegistrarUso()
